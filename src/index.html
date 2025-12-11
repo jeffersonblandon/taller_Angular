@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MiPrimeraApp</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+ <style>
+    :root{--card:#fff;--bg:#eef2f6;--accent:#0ea5a8}
+    body{font-family:Inter, Arial, sans-serif;background:var(--bg);margin:0;padding:24px;color:#0f172a}
+    .container{max-width:900px;margin:24px auto;padding:20px}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.08);margin-bottom:18px}
+    h1,h2{margin:0 0 12px}
+    pre{background:#0b1220;color:#e6f0f2;padding:12px;border-radius:8px;overflow:auto}
+    label{display:block;margin:8px 0;font-weight:600}
+    input[type="number"]{width:100%;padding:10px;border-radius:8px;border:1px solid #cbd5e1;box-sizing:border-box}
+    button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    .result{background:#f8fafc;padding:12px;border-radius:8px;margin-top:12px;border:1px solid #e2e8f0}
+    .small{font-size:0.9rem;color:#475569}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:8px;border:1px solid #e6eef5;text-align:left}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Taller – Caso 3: Hotel WC</h1>
+      <p class="small">Documento fuente: <strong>/mnt/data/Caso 3 Hotel (3).docx</strong></p>
+
+      <h2>Enunciado</h2>
+      <p>
+        El hotel WC, está interesado en realizar la automatización de los precios a cobrar por habitación dependiendo de la cantidad de huéspedes; a los que se les deberá cobrar una tarifa acorde a los días de estadía. Y al final se le debe realizar un descuento.
+      </p>
+
+      <h3>Tarifas</h3>
+      <table>
+        <thead><tr><th>Tipo</th><th>Huéspedes</th><th>Tarifa por día (COP)</th></tr></thead>
+        <tbody>
+          <tr><td>Individual</td><td>1</td><td>$2.500</td></tr>
+          <tr><td>Doble</td><td>2</td><td>$4.600</td></tr>
+          <tr><td>Familiar</td><td>3 o más</td><td>$5.200</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Descuentos (se aplican sobre el total con IVA)</h3>
+      <ul>
+        <li>1 huésped: 5%</li>
+        <li>2 huéspedes: 9%</li>
+        <li>3 o más: 15%</li>
+      </ul>
+
+    </div>
+
+    <div class="card">
+      <h2>Desarrollo paso a paso (algoritmo)</h2>
+      <ol>
+        <li>Ingresar número de huéspedes y cantidad de días.</li>
+        <li>Elegir tarifa por día según número de huéspedes.</li>
+        <li>Calcular total sin IVA = tarifa * días.</li>
+        <li>Calcular IVA (19%): iva = total_sin_iva * 0.19.</li>
+        <li>Total con IVA = total_sin_iva + iva.</li>
+        <li>Calcular descuento según tipo de huésped.</li>
+        <li>Total final = total_con_iva - descuento.</li>
+      </ol>
+
+      <h3>Pseudocódigo</h3>
+      <pre>
+INICIO
+  LEER huespedes, dias
+  SI huespedes = 1 ENTONCES
+    tarifa = 2500
+    descuentoPct = 0.05
+  SINO SI huespedes = 2 ENTONCES
+    tarifa = 4600
+    descuentoPct = 0.09
+  SINO
+    tarifa = 5200
+    descuentoPct = 0.15
+  FIN SI
+
+  total_sin_iva = tarifa * dias
+  iva = total_sin_iva * 0.19
+  total_con_iva = total_sin_iva + iva
+  descuento = total_con_iva * descuentoPct
+  total_final = total_con_iva - descuento
+
+  IMPRIMIR total_sin_iva, iva, total_con_iva, descuento, total_final
+FIN
+      </pre>
+
+    </div>
+
+    <div class="card">
+      <h2>Ejemplos resueltos</h2>
+
+      <h4>Ejemplo A — 1 huésped, 3 días</h4>
+      <ol>
+        <li>Tarifa: $2.500</li>
+        <li>Total sin IVA: 2.500 × 3 = $7.500</li>
+        <li>IVA 19%: $1.425</li>
+        <li>Total con IVA: $8.925</li>
+        <li>Descuento 5%: $446,25</li>
+        <li>Total final: $8.478,75</li>
+      </ol>
+
+      <h4>Ejemplo B — 2 huéspedes, 2 días</h4>
+      <ol>
+        <li>Tarifa: $4.600</li>
+        <li>Total sin IVA: 4.600 × 2 = $9.200</li>
+        <li>IVA 19%: $1.748</li>
+        <li>Total con IVA: $10.948</li>
+        <li>Descuento 9%: $985,32</li>
+        <li>Total final: $9.962,68</li>
+      </ol>
+
+    </div>
+
+    <div class="card">
+      <h2>Calculadora (usa los mismos criterios del taller)</h2>
+      <div class="row">
+        <div class="col">
+          <label>Huéspedes
+            <input id="huespedes" type="number" min="1" value="1" />
+          </label>
+        </div>
+        <div class="col">
+          <label>Días
+            <input id="dias" type="number" min="1" value="1" />
+          </label>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <button onclick="calcular()">Calcular</button>
+        <button onclick="limpiar()" style="margin-left:8px;background:#f97316">Limpiar</button>
+      </div>
+
+      <div id="resultado" class="result" style="display:none"></div>
+    </div>
+
+    <div class="card small">
+      <h3>Archivos y código</h3>
+      <p>Si quieres el archivo original del taller lo cargaste como: <code>/mnt/data/Caso 3 Hotel (3).docx</code></p>
+    </div>
+
+  </div>
+
+<script>
+function formatCOP(n) {
+  return n.toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+}
+
+function calcular() {
+  const huespedes = Math.max(1, Math.floor(Number(document.getElementById('huespedes').value) || 1));
+  const dias = Math.max(1, Math.floor(Number(document.getElementById('dias').value) || 1));
+
+  let tarifa = 0;
+  let descuentoPct = 0;
+
+  if (huespedes === 1) { tarifa = 2500; descuentoPct = 0.05; }
+  else if (huespedes === 2) { tarifa = 4600; descuentoPct = 0.09; }
+  else { tarifa = 5200; descuentoPct = 0.15; }
+
+  const total_sin_iva = tarifa * dias;
+  const iva = Math.round(total_sin_iva * 0.19);
+  const total_con_iva = total_sin_iva + iva;
+  const descuento = Math.round(total_con_iva * descuentoPct);
+  const total_final = total_con_iva - descuento;
+
+  const out = `
+    <strong>Resumen:</strong>
+    <div>Tipo: <strong>${huespedes === 1 ? 'Individual' : (huespedes === 2 ? 'Doble' : 'Familiar')}</strong></div>
+    <div>Tarifa por día: <strong>${formatCOP(tarifa)}</strong></div>
+    <div>Total sin IVA: <strong>${formatCOP(total_sin_iva)}</strong></div>
+    <div>IVA (19%): <strong>${formatCOP(iva)}</strong></div>
+    <div>Total con IVA: <strong>${formatCOP(total_con_iva)}</strong></div>
+    <div>Descuento (${Math.round(descuentoPct*100)}%): <strong>${formatCOP(descuento)}</strong></div>
+    <div style="margin-top:8px;font-size:1.1rem">Total a pagar: <strong>${formatCOP(total_final)}</strong></div>
+  `;
+
+  const resultado = document.getElementById('resultado');
+  resultado.style.display = 'block';
+  resultado.innerHTML = out;
+}
+
+function limpiar() {
+  document.getElementById('huespedes').value = '1';
+  document.getElementById('dias').value = '1';
+  const resultado = document.getElementById('resultado');
+  resultado.style.display = 'none';
+  resultado.innerHTML = '';
+}
+</script>
+</body>
+</html>
